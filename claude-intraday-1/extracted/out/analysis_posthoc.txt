@@ -1,0 +1,43 @@
+ranking by ret/mdd (descending)
+t1h open 25(1.503) > 15(1.467) > 28(1.463) > 19(1.393) | 25>28 ratio: True ret25>28: False mdd25<28: True
+intra open 25(0.407) > 19(0.406) > 15(0.402) > 28(0.340) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 open 19(0.669) > 15(0.660) > 28(0.651) > 25(0.644) | 25>28 ratio: False ret25>28: False mdd25<28: True
+t1h reach 25(1.503) > 15(1.467) > 28(1.463) > 19(1.393) | 25>28 ratio: True ret25>28: False mdd25<28: True
+intra reach 19(0.399) > 25(0.399) > 15(0.392) > 28(0.331) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 reach 19(0.641) > 15(0.628) > 28(0.620) > 25(0.611) | 25>28 ratio: False ret25>28: False mdd25<28: True
+t1h through 25(1.503) > 15(1.467) > 28(1.463) > 19(1.393) | 25>28 ratio: True ret25>28: False mdd25<28: True
+intra through 25(0.402) > 19(0.401) > 15(0.395) > 28(0.335) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 through 19(0.658) > 15(0.649) > 28(0.638) > 25(0.632) | 25>28 ratio: False ret25>28: False mdd25<28: True
+t1h nozero 28(1.403) > 25(1.383) > 15(1.351) > 19(1.328) | 25>28 ratio: False ret25>28: False mdd25<28: True
+intra nozero 25(0.411) > 19(0.406) > 15(0.402) > 28(0.328) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 nozero 19(0.702) > 15(0.699) > 28(0.685) > 25(0.674) | 25>28 ratio: False ret25>28: False mdd25<28: True
+t1h le_vol 25(1.467) > 28(1.422) > 19(1.323) > 15(1.319) | 25>28 ratio: True ret25>28: False mdd25<28: True
+intra le_vol 25(0.415) > 19(0.398) > 15(0.390) > 28(0.341) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 le_vol 19(0.717) > 15(0.704) > 25(0.674) > 28(0.638) | 25>28 ratio: True ret25>28: False mdd25<28: True
+t1h le_10pct 15(1.484) > 19(0.949) > 25(0.665) > 28(0.405) | 25>28 ratio: True ret25>28: True mdd25<28: True
+intra le_10pct 15(0.464) > 19(0.462) > 25(0.457) > 28(0.335) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 le_10pct 15(0.711) > 19(0.688) > 25(0.683) > 28(0.655) | 25>28 ratio: True ret25>28: False mdd25<28: True
+t1h tick5 28(1.405) > 25(1.343) > 15(1.330) > 19(1.260) | 25>28 ratio: False ret25>28: False mdd25<28: True
+intra tick5 19(0.313) > 15(0.286) > 25(0.277) > 28(0.232) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 tick5 15(0.507) > 25(0.504) > 19(0.502) > 28(0.470) | 25>28 ratio: True ret25>28: False mdd25<28: True
+t1h fee2x 28(1.346) > 25(1.294) > 15(1.292) > 19(1.221) | 25>28 ratio: False ret25>28: False mdd25<28: True
+intra fee2x 19(0.268) > 15(0.246) > 25(0.231) > 28(0.188) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 fee2x 15(0.454) > 19(0.446) > 25(0.445) > 28(0.441) | 25>28 ratio: True ret25>28: False mdd25<28: True
+t1h label_raw 28(1.327) > 15(1.297) > 25(1.286) > 19(1.218) | 25>28 ratio: False ret25>28: False mdd25<28: True
+intra label_raw 25(0.407) > 19(0.406) > 15(0.402) > 28(0.340) | 25>28 ratio: True ret25>28: True mdd25<28: True
+gate10 label_raw 19(0.669) > 15(0.660) > 28(0.651) > 25(0.644) | 25>28 ratio: False ret25>28: False mdd25<28: True
+calendar-year return %
+gate10 15.0 {2024: 2.43, 2025: 10.84, 2026: -5.08}
+gate10 19.0 {2024: 3.3, 2025: 14.19, 2026: -6.6}
+gate10 25.0 {2024: 4.18, 2025: 19.25, 2026: -8.98}
+gate10 28.0 {2024: 4.73, 2025: 21.78, 2026: -10.02}
+intra 15.0 {2024: 2.38, 2025: 10.36, 2026: -6.25}
+intra 19.0 {2024: 3.24, 2025: 13.54, 2026: -8.12}
+intra 25.0 {2024: 4.1, 2025: 18.4, 2026: -10.66}
+intra 28.0 {2024: 4.62, 2025: 20.31, 2026: -12.91}
+t1h 15.0 {2024: 6.0, 2025: 10.09, 2026: -1.44}
+t1h 19.0 {2024: 7.64, 2025: 13.33, 2026: -2.39}
+t1h 25.0 {2024: 10.26, 2025: 18.1, 2026: -2.87}
+t1h 28.0 {2024: 11.58, 2025: 20.41, 2026: -3.61}
+intra first sell 20240202 927 8370.0
+gate10 first sell 20240202 927 8370.0

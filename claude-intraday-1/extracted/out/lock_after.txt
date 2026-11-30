@@ -1,0 +1,10 @@
+docs/CRITERIA.md: OK
+config/475050.json: OK
+src/v30.py: OK
+src/v50.py: OK
+src/common.py: OK
+src/convert.py: OK
+src/intraday.py: OK
+src/test_intraday.py: OK
+src/run_intraday.py: OK
+src/verify_intraday.py: OK
