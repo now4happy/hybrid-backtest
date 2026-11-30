@@ -1,0 +1,10 @@
+baseline same
+baseline_trades same
+sweep same
+sensitivity same
+baseline_equity same
+data_info same
+CRITERIA.md: OK
+ENGINE_DIFF.md: OK
+KR_SPEC.md: OK
+RULES.md: OK
