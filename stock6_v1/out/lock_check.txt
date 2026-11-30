@@ -1,0 +1,5 @@
+docs/CRITERIA.md: OK
+docs/base/KR_SPEC.md: OK
+docs/base/LIMIT_SPEC.md: OK
+docs/base/RULES.md: OK
+src/v30.py: OK

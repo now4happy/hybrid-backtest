@@ -1,0 +1,26 @@
+PASS fill B o=100 h=105 l=99 -> (100, 100, 100)
+PASS fill B o=98 h=105 l=97 -> (98, 98, 98)
+PASS fill B o=101 h=105 l=101 -> (None, None, None)
+PASS fill B o=101 h=105 l=100 -> (None, 100, None)
+PASS fill B o=101 h=105 l=99 -> (None, 100, 100)
+PASS fill S o=100 h=101 l=95 -> (100, 100, 100)
+PASS fill S o=102 h=103 l=95 -> (102, 102, 102)
+PASS fill S o=99 h=99 l=95 -> (None, None, None)
+PASS fill S o=99 h=100 l=95 -> (None, 100, None)
+PASS fill S o=99 h=101 l=95 -> (None, 100, 100)
+PASS floor_tick 주식 호가
+PASS K17 매수 미체결: 원장·버킷·lps·플래그 불변, 재주문 없음
+PASS reach 동가 → L 체결
+PASS through 동가 → 미체결
+PASS through 관통 → L 체결
+PASS 끔: 지정가 밖이어도 시가 체결 + 계수 + 사건 기록
+PASS B/Q 상한이 걸리면 L=현재가: 1틱 위 시가는 미체결
+PASS 눌림 미체결: lps 유지
+PASS 매도 미체결: 층·현금 불변, 그날 종료
+PASS 매도 reach 동가 → 10125 체결
+PASS 매도 through 관통 → L
+PASS 매수 변형은 매도에 영향 없음
+PASS 매도 변형은 매수에 영향 없음
+PASS 사후: 격자 밖 가격에서 호가 내림이 없으면 L>=현재가
+PASS K14: 격자 밖 가격에서는 L<현재가 → 미체결 (인공 효과 재현)
+ALL PASS
