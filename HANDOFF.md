@@ -3166,3 +3166,30 @@ Muse에게 요청할 다음 확인: 특수일의 실제 연속매매 종료·단
 - 주의사항: (1) 원장 검산 1 FAIL (검산기 순서 버그, 위 참조). (2) KOFR 자금 매도 경로 실데이터 0회 — 합성시험으로만 확인. 실데이터 검증은 별도 라운드 필요. (3) MDD 악화 +0.48%p는 시드 흔들기 잡음 안 (KOFR 얕음 8/11, 100만원 시드는 깊은 쪽). (4) 분배금 2건 미확인 (2025-08-28, 2026-08-28, 2차 출처). nodiv2 영향 0.15%p. 세금 미반영. (5) 시드 100만원에서는 KOFR 2~3주뿐, 안전 칸 평균 비중 26.65%. (6) 졸업 때 재매수는 차이 수량만 매매로 해석됨 (grad_full은 진단만). (7) 게이트 10분은 장중 v1 이식 가정. (8) posthoc.py 재실행 비교 안 함 (사후 숫자는 재계산으로 확인). (9) KOFR 합성형 위험·실제 스프레드·세금·475050 시간외 매도 가능 여부 미확인. (10) 단일 종목·단일 구간, 코어 19% 사후 선택. 재현성만 검증.
 - 클로드 질문 5개 (REPORT §10) + Muse 답변은 VERIFY-muse.md에 기록. 풀이님 결정 필요: (1) 매도 경로 실데이터 검증 라운드 여부, (2) 시드 100만원 유지 vs 확대/저가 후보 비교, (3) 졸업 때 전량 매도 후 재매수 의도 여부, (4) 분배금 재사용·세후 처리 여부, (5) 시드 흔들기 짝 비교 사전 고정 여부.
 - 세라핀 검증 아직 안 옴. 공동 검증 규칙에 따라 라운드는 두 검증이 다 모여야 닫힘. 노션 페이지에 Muse 검증 노트 추가함.
+
+## §264. 7번 메리츠 SOXL 하이브리드 — 버킷 시드 vs F 완성 기준 금액, Muse 검증 + 세라핀 검토 요청 (2026-12-01)
+
+- 발단: 2026-11-30 16:51 ET 잔고 동기화 화면에서 버킷 시드와 F 완성 기준 금액이 같은 값으로 보여 풀이님이 차이를 물었다. Muse가 "별개 설정, 기본값만 같다"고 답했고, 풀이님이 "버킷 시드를 바꾸면 F 완성 금액도 자동으로 바뀌겠네", "버킷이 완성됐을 때 F 완성 금액이 달라질 텐데"라고 짚었다. 풀이님 지시 (2026-12-01): "코드 첵해보고 버그도 첵해봐 다하고 전체 세라핀 검토도 해". 공동 검증 규칙 §201에 따라 Muse 검증 먼저, 세라핀 검증 함께 돌린다.
+- Muse 검증 보고서: VERIFY-muse.md는 4bot 저장소가 아니라 로컬 검증 폴더에 있다 (~/workspace/goals/ai/hidden_files/meritz-bucket-floor-verify/VERIFY-muse.md). 재현 스크립트 run_tests.py + 출력 run_tests-output.txt도 같은 폴더에 있다. 이 HANDOFF에는 요약과 세라핀 질문만 적는다. 전체 숫자는 VERIFY-muse.md를 본다.
+- 기준 코드 (Muse 확인): 4bot 저장소 origin/main = origin/staging = 9e8ad2c4 (meritz_laoer-v1.5.7, 판 66 v2.23.0 적용 뒤, 2026-12-01 fetch 확인). 핵심 3개 파일은 판 46 기준 bbbe34cb (v1.5.2)와 해시가 완전히 같다. 판 46 이후 버킷·F 로직 변경 없음. 파일 해시 (SHA-256): tower_strategy.py 6870bb3da76650870cd975938234c9303639966a1fc72769feb428e1f93018c2, sniper_mode.py 5417c0ef0eb2339c05286cc60319f58122c0a6a92b4cc32310ee7734fa576fa6, seed_adjust.py 2a3ac57853cf97a686001eae76a6a753a29aa35aa640c05c0834b9451143e5e6, tg_menu.py d909e57dda5860675fa1bab45e80dbf71796048cd88e8ec1ad30371e09534493, main.py 3e227fa5311c607f82903154449fe34b2c17be60069134730232e2141655fa83.
+- 코드 링크 (세라핀 직접 읽기용, 커밋 9e8ad2c4): https://github.com/now4happy/4bot/blob/9e8ad2c4/meritz_laoer/sniper_mode.py, https://github.com/now4happy/4bot/blob/9e8ad2c4/meritz_laoer/tower_strategy.py, https://github.com/now4happy/4bot/blob/9e8ad2c4/meritz_laoer/seed_adjust.py, https://github.com/now4happy/4bot/blob/9e8ad2c4/meritz_laoer/tg_menu.py, https://github.com/now4happy/4bot/blob/9e8ad2c4/meritz_laoer/config.py
+- Muse 검증 결론: 버그 확정 5건, 관찰 3건, 미확인 3건. 재현 시험 30/30 통과 (Python 3.12.3, 실제 코드 import. 서버 파이썬 3.10은 이 환경에 없어서 대상 모듈 6개는 ast.parse(feature_version=(3,10)) 파싱 통과만 확인).
+  - BUG-1 (핵심, 재현): 스나이퍼 모드 새 F의 target이 버킷 시드다 (sniper_mode.py:587, plan_buy, 미완성 F가 없을 때 `{"id": nid, "target": round(box, 2)}`). F 완성 기준 금액 설정과 무관. 양방향 재현: floor 20000 / box 10000 → 새 F target 10000; floor 10000 / box 20000 → 새 F target 20000. 동기화 뒤에도 그대로다 (D4). 탑쌓기 모드는 반대로 새 F target이 floor 기준이다 (tower_strategy.py make_plan, tgt = min(fu, room), F1/F2 재현). 같은 "새 F"인데 모드마다 기준이 다르다. 파급: box < floor면 F가 일찍 완성돼 탑 매도(+10%·50%)로 넘어가고, box > floor면 완성이 늦어져 스나이퍼 매도 대상으로 오래 남는다. 완성 판정·채움률·남은 몫이 전부 F별 target을 따르기 때문이다.
+  - BUG-2 (표시): 레이더 "다음 매수 새 시드"가 F 완성 기준 금액(fu)을 보여주는데 실제 새 F target은 box다 (tg_menu.py:579-580).
+  - BUG-3 (표시): seed_adjust 보고서 "(버킷 시드의 8% = $portion)" — 단리 모드 portion은 10%라 틀리다 (seed_adjust.py:128, D1 출력으로 확인).
+  - BUG-4 (도움말): 버킷 시드 도움말 "이미 있는 F는 안 바뀜" — box만 바꿔도 다음 동기화 때 미완성 F 버킷이 새 portion 단위로 다시 나뉜다 (D1b: 1개 5000 → 5개 1000). F 본체(주·원가·target)는 안 바뀌지만 버킷 구성은 바뀐다. 버킷 구성은 스나이퍼 매도(버킷별 목표가)에 쓰인다.
+  - BUG-5 (타이밍 창): 설정 변경은 장중 매수에 즉시 반영되나 기존 F 조정은 다음 run_sync 때만 돈다 (main.py:2803-2804). 변경~동기화 사이에 기준이 세 번 갈린다 (새 매수·새 F는 새 box 기준, 기존 F는 옛 target 유지, 동기화 뒤 기존 보유는 fu 단위로 다시 나뉨, 그 뒤 새 F는 다시 box 기준).
+  - 관찰 O-1: migrate_from_holdings는 원가와 무관하게 1F를 완성으로 만든다 (tower_strategy.py:333-341, I1 재현). O-2: _apply_sniper_buy의 need < 1주 가격 완성 분기가 TOL과 겹쳐 사실상 중복으로 보인다. O-3: 낡은 8% 주석 (sniper_mode.py:540, tower_strategy.py:12) — 동작은 portion_pct가 정한다.
+  - 미확인 U-1: _split_boxes 경계 동작 (홀수 원가, portion < 1주 가격). U-2: 서버 실거래 상태의 실제 설정값·seed_sig (서버에 접속하지 않음. 11-30 화면에서는 두 값이 같아 보이지만 서버 설정 파일 직접 확인은 아님). U-3: 판 46 이후 main.py 변경(판 59·62·63·66)이 장중 plan_buy 호출 경로 전체에 미치는 영향.
+- 고치지 않은 이유: 검증만 하는 단계다. 수정 방향(새 F target을 floor로 고치는지, box≠floor를 막는지, 기존 F 처리 방식을 어떻게 하는지)은 풀이님·세라핀 결정이 필요하다. 코드 수정·서버 적용·push(4bot)·주문은 일절 하지 않았다.
+- 세라핀에게 묻는 것 (전체 검토, VERIFY-muse.md §7과 같음):
+  1. 스나이퍼 모드 새 F의 target을 버킷 시드로 잡은 것(sniper_mode.py:587)이 의도인가요, 아니면 F 완성 기준 금액으로 고쳐야 하나요? 원작·설계 의도를 알려주세요.
+  2. 버킷 시드와 F 완성 기준 금액을 다르게 두는 것을 허용할 건가요? 허용한다면 새 F target·완성 판정·매도 경로 중 어느 기준이 맞는 건가요? 막을 거면 설정 검증에서 막나요, 아니면 버튼에서 경고를 하나요?
+  3. 고친다면 기존 F는 어떻게 처리하나요? seed_adjust처럼 fu 단위로 다시 나누나요, 아니면 기존 F target은 유지하고 새 F부터 적용하나요?
+  4. seed_adjust가 버킷 시드만 바뀌어도 F를 다시 나누는 것(기존 미완성 F 버킷을 새 portion 단위로 다시 나눔)이 의도인가요?
+  5. 레이더 "다음 매수 새 시드" 표시(tg_menu.py:579-580)와 seed_adjust 보고서 "버킷 시드의 8%"(seed_adjust.py:128) 중, 표시를 고친다면 어느 값을 기준으로 고치나요?
+  6. box < floor일 때 F가 일찍 완성돼 탑 매도(+10%·50%)로 넘어가는 동작을 풀이님이 원하는 동작으로 보나요? box > floor일 때 완성이 늦어지는 쪽은요?
+  7. free_cash 시작값과 암살자 initial_seed_usd는 버킷 시드 기준을 유지하나요, 아니면 F 완성 기준 금액으로 바꾸나요?
+  8. _merge의 target = max 규칙(tower_strategy.py:1002)은 box-target F와 floor-target F가 합쳐질 때도 그대로 두나요?
+- 세라핀 답 형식: 채팅 텍스트로 답한다. 3줄 요약 + 상세 findings. 첫 줄 맨 앞 "방: 메리츠 쏙쓸 하이브리드 매매". ZIP·파이썬 파일은 안 받는다. 이 HANDOFF §264와 위 깃허브 코드 링크로 검토한다. Muse 검증은 코드 실행(해시·시험·재실행)이고, 세라핀 검증은 결론 타당성·계산·해석이다. 둘 다 모인 뒤에 풀이님께 보고하고, 수정 방향은 풀이님이 결정한다.
+- 다음: 세라핀 답 대기. 답이 오면 Muse가 HANDOFF §265에 옮겨 적고, Muse 검증과 통합해 풀이님께 보고한다.
