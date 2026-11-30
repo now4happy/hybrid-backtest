@@ -1,0 +1,13 @@
+# v3 run_all.py 를 restart_v4/src/v30.py 로 재실행
+SAME baseline.csv rows=36 cols=45
+SAME baseline_trades.csv rows=5271 cols=11
+SAME baseline_equity.csv rows=9432 cols=8
+SAME sensitivity.csv rows=180 cols=46
+SAME sweep.csv rows=2592 cols=46
+# 산출 CSV 와 v3 저장소 CSV 바이트 대조
+SAME results
+SAME trades
+SAME equity
+SAME limit_events
+SAME sens_off
+SAME sens_events

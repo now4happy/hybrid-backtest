@@ -1,0 +1,89 @@
+PASS 최초 진입 수량=floor(11,400,000/10000)
+PASS 환류: 현금 = 시드 - Q*P*1.0007
+PASS 데드존 -0.99% 매수 없음
+PASS 1층 -1% 매수
+PASS 2층에서 -1.99% 매수 없음
+PASS 2층 -2% 매수
+PASS HA 음봉 대기 후 다음 봉 시가 체결
+PASS HA 만료
+PASS 강한 양봉 유예 뒤 +1% 미달 취소
+PASS T-1h: +1% 층만 일괄 매도, lps 갱신
+PASS Anchor: buy_ref=min(L1,lps) → 10150 은 -1% 아님
+PASS lps 10200 의 -1% 에서 매수
+PASS +4% 미달
+PASS 층별 +4% 만 매도
+PASS 애프터 고가 도달 → 지정가 체결 후 졸업
+PASS 단리 졸업: 총액<시드면 vault 0
+PASS 단리: 초과분 금고
+PASS 복리: 새 시드=총현금
+PASS 병합 전 L1..L7
+PASS 8번째: new,구L1, 구L2(500)+구L7(1000) 병합 후 가격순
+PASS A8: 9회 매수 후 10번째부터 현금 부족 = 고갈 (손계산 일치)
+PASS 총액 캡 60% → 6회째 차단 기록
+PASS 진공탈출(v2) idle=5 sma=9000 prev=10000 → 1
+PASS 진공탈출(v2) idle=4 sma=9000 prev=10000 → 0
+PASS 진공탈출(v2) idle=5 sma=9900 prev=10000 → 0
+PASS 진공탈출(v2) idle=5 sma=9000 prev=9850 → 0
+PASS 진공탈출(v2) idle=5 sma=None prev=10000 → 0
+PASS 1주 미달은 고갈과 분리
+PASS A1 새 매수 뒤 lps 초기화
+PASS A9 눌림: 해제 첫 봉 미달이면 그날 취소
+PASS A9 최초: 해제 때 재확인 없음, A8 P_ref=첫 판정가
+PASS A8 눌림 수량=B//buy_ref (현재가 아님)
+PASS A6 매수 뒤 코어를 B_req 까지 선제 재충전
+PASS A5 진공: HA 대기 후 해제 봉 미달이면 취소
+PASS A5 진공: 해제 봉 충족이면 매수, P_ref=min(직전,L1)
+PASS X1 직전 T-1h 없음: 눌림이 우선
+PASS A4 애프터 체결은 다음 거래일 몫 (idle: 1,0,1)
+PASS A4 다음 날까지만 돌리면 idle=0
+PASS K12 시간외 봉에서는 매수 없음
+ALL PASS
+PASS fill B o=100 h=105 l=99 -> (100, 100, 100)
+PASS fill B o=98 h=105 l=97 -> (98, 98, 98)
+PASS fill B o=101 h=105 l=101 -> (None, None, None)
+PASS fill B o=101 h=105 l=100 -> (None, 100, None)
+PASS fill B o=101 h=105 l=99 -> (None, 100, 100)
+PASS fill S o=100 h=101 l=95 -> (100, 100, 100)
+PASS fill S o=102 h=103 l=95 -> (102, 102, 102)
+PASS fill S o=99 h=99 l=95 -> (None, None, None)
+PASS fill S o=99 h=100 l=95 -> (None, 100, None)
+PASS fill S o=99 h=101 l=95 -> (None, 100, 100)
+PASS floor_tick 주식 호가
+PASS K17 매수 미체결: 원장·버킷·lps·플래그 불변, 재주문 없음
+PASS reach 동가 → L 체결
+PASS through 동가 → 미체결
+PASS through 관통 → L 체결
+PASS 끔: 지정가 밖이어도 시가 체결 + 계수 + 사건 기록
+PASS B/Q 상한이 걸리면 L=현재가: 1틱 위 시가는 미체결
+PASS 눌림 미체결: lps 유지
+PASS 매도 미체결: 층·현금 불변, 그날 종료
+PASS 매도 reach 동가 → 10125 체결
+PASS 매도 through 관통 → L
+PASS 매수 변형은 매도에 영향 없음
+PASS 매도 변형은 매수에 영향 없음
+PASS 사후: 격자 밖 가격에서 호가 내림이 없으면 L>=현재가
+PASS K14: 격자 밖 가격에서는 L<현재가 → 미체결 (인공 효과 재현)
+ALL PASS
+PASS BS-open 매수 경로 = B 단독 (저가 70250)
+PASS BS-open 매수 경로 = B 단독 (저가 70210)
+PASS BS-open 매수 경로 = B 단독 (저가 70200)
+PASS BS-open 매도 경로 = S 단독 (고가 10124)
+PASS BS-open 매도 경로 = S 단독 (고가 10125)
+PASS BS-open 매도 경로 = S 단독 (고가 10130)
+PASS BS-reach 매수 경로 = B 단독 (저가 70250)
+PASS BS-reach 매수 경로 = B 단독 (저가 70210)
+PASS BS-reach 매수 경로 = B 단독 (저가 70200)
+PASS BS-reach 매도 경로 = S 단독 (고가 10124)
+PASS BS-reach 매도 경로 = S 단독 (고가 10125)
+PASS BS-reach 매도 경로 = S 단독 (고가 10130)
+PASS BS-through 매수 경로 = B 단독 (저가 70250)
+PASS BS-through 매수 경로 = B 단독 (저가 70210)
+PASS BS-through 매수 경로 = B 단독 (저가 70200)
+PASS BS-through 매도 경로 = S 단독 (고가 10124)
+PASS BS-through 매도 경로 = S 단독 (고가 10125)
+PASS BS-through 매도 경로 = S 단독 (고가 10130)
+PASS BS 한 실행에서 매수·매도 미체결 각 1
+PASS 끔: 매수 뒤 매도
+PASS S 단독: 매수 뒤 매도 미체결
+PASS B·BS: 매수 미체결이면 매도 미체결도 안 생김 (합산 ≠ 동시)
+ALL PASS

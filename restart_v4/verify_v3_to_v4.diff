@@ -1,0 +1,30 @@
+--- ../restart_v3/src/verify.py	2026-11-30 09:18:53.741727594 +0800
++++ src/verify.py	2026-11-30 10:00:37.741736590 +0800
+@@ -1,4 +1,4 @@
+-"""restart_v3: v30.py 의 매매 로직을 쓰지 않고 원본 CSV + 체결 로그 + 사건 로그만으로 7개 모형 대조 (룩어헤드만 v30 호출)"""
++"""restart_v4: v30.py 의 매매 로직을 쓰지 않고 원본 CSV + 체결 로그 + 사건 로그만으로 10개 모형 대조 (룩어헤드만 v30 호출)"""
+ import sys, math
+ import pandas as pd, numpy as np
+ DATA, OUT = sys.argv[1], sys.argv[2]
+@@ -51,8 +51,10 @@
+     return df[(df.variant == b.variant) & (df.code == b.code) & (df.seed == b.seed) & (df["mode"] == b["mode"]) & (df.vacuum == b.vacuum)]
+ for _, b in base_all.iterrows():
+     t = b.code; days, closes = raw[t]; etf = t == "229200"
+-    brule = b.variant[2:] if b.variant.startswith("B-") else "off"
+-    srule = b.variant[2:] if b.variant.startswith("S-") else "off"
++    side_, _, rule_ = b.variant.partition("-")
++    assert b.variant == "off" or (side_ in ("B", "S", "BS") and rule_ in ("open", "reach", "through")), b.variant
++    brule = rule_ if "B" in side_ else "off"
++    srule = rule_ if "S" in side_ else "off"
+     x = sel(tr_all, b); ev = sel(ev_all, b)
+     act_days = set(x[(x.side == "B") | (x.kind == "t1h") | (x.side == "DEP")].date)
+     n_unf = {"B": 0, "S": 0}
+@@ -161,7 +163,7 @@
+ # 룩어헤드 / 재현성
+ import v30
+ from v30 import P
+-KW = {"off": {}, **{f"{a}-{r}": {("buy_limit" if a == "B" else "sell_limit"): r} for a in "BS" for r in ("open","reach","through")}}
++KW = {"off": {}, **{f"{a}-{r}": {k: r for ch, k in (("B", "buy_limit"), ("S", "sell_limit")) if ch in a} for a in ("B", "S", "BS") for r in ("open","reach","through")}}
+ for t in raw:
+     df = pd.read_csv(f"{DATA}/{t}_1m.csv", dtype={"time": str})
+     for v, kw in KW.items():

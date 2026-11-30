@@ -1,0 +1,14 @@
+SAME v3 K14/results.csv (off,B,S) rows=252; v4 total rows=360
+SAME v3 K14/trades.csv (off,B,S) rows=36769; v4 total rows=52454
+SAME v3 K14/equity.csv (off,B,S) rows=66024; v4 total rows=94320
+SAME v3 K14/limit_events.csv (off,B,S) rows=220; v4 total rows=344
+SAME v2 baseline.csv vs K14 off rows=36 cols=45
+SAME v2 baseline_trades.csv vs K14 off rows=5271 cols=11
+SAME v2 baseline_equity.csv vs K14 off rows=9432 cols=8
+SAME v3 posthoc_raw/results.csv (off,B,S) rows=252; v4 total rows=360
+SAME v3 posthoc_raw/trades.csv (off,B,S) rows=36837; v4 total rows=52590
+SAME v3 posthoc_raw/equity.csv (off,B,S) rows=66024; v4 total rows=94320
+SAME v3 posthoc_raw/limit_events.csv (off,B,S) rows=170; v4 total rows=244
+SAME v2 baseline.csv vs posthoc_raw off rows=36 cols=45
+SAME v2 baseline_trades.csv vs posthoc_raw off rows=5271 cols=11
+SAME v2 baseline_equity.csv vs posthoc_raw off rows=9432 cols=8

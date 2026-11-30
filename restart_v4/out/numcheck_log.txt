@@ -1,0 +1,25 @@
+out open final differ 4 / 32
+out open unf differ 0 / 32
+out open mdd_close differ 0 / 32
+out open mdd_minute differ 0 / 32
+out reach final differ 4 / 32
+out reach unf differ 0 / 32
+out reach mdd_close differ 0 / 32
+out reach mdd_minute differ 0 / 32
+out through final differ 4 / 32
+out through unf differ 0 / 32
+out through mdd_close differ 0 / 32
+out through mdd_minute differ 0 / 32
+out/posthoc_raw open final differ 4 / 32
+out/posthoc_raw open unf differ 0 / 32
+out/posthoc_raw open mdd_close differ 0 / 32
+out/posthoc_raw open mdd_minute differ 0 / 32
+out/posthoc_raw reach final differ 2 / 32
+out/posthoc_raw reach unf differ 0 / 32
+out/posthoc_raw reach mdd_close differ 0 / 32
+out/posthoc_raw reach mdd_minute differ 0 / 32
+out/posthoc_raw through final differ 2 / 32
+out/posthoc_raw through unf differ 0 / 32
+out/posthoc_raw through mdd_close differ 0 / 32
+out/posthoc_raw through mdd_minute differ 0 / 32
+NUMCHECK OK

@@ -1,0 +1,16 @@
+SAME results.csv
+SAME trades.csv
+SAME equity.csv
+SAME limit_events.csv
+SAME interaction.csv
+SAME interaction_cases.csv
+SAME compare.csv
+SAME posthoc_raw/results.csv
+SAME posthoc_raw/trades.csv
+SAME posthoc_raw/equity.csv
+SAME posthoc_raw/limit_events.csv
+SAME posthoc_raw/interaction.csv
+SAME posthoc_raw/interaction_cases.csv
+SAME posthoc_raw/compare.csv
+SAME REPORT.md
+SAME regression_log.txt
