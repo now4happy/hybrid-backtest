@@ -1,0 +1,98 @@
+[
+ {
+  "code": "042700",
+  "scope_min": "1",
+  "rows": 111542,
+  "days": 264,
+  "oldest": "20251103090000",
+  "newest": "20261130145700",
+  "adj_rows": 111542,
+  "pages": 124,
+  "bad_rows": 0,
+  "stop": "reached_until"
+ },
+ {
+  "code": "010120",
+  "scope_min": "1",
+  "rows": 109800,
+  "days": 261,
+  "oldest": "20251103134200",
+  "newest": "20261130150200",
+  "adj_rows": 109800,
+  "pages": 122,
+  "bad_rows": 0,
+  "stop": "reached_until"
+ },
+ {
+  "code": "108490",
+  "scope_min": "1",
+  "rows": 110700,
+  "days": 264,
+  "oldest": "20251103135400",
+  "newest": "20261130150700",
+  "adj_rows": 110700,
+  "pages": 123,
+  "bad_rows": 0,
+  "stop": "reached_until"
+ },
+ {
+  "code": "103140",
+  "scope_min": "1",
+  "rows": 104954,
+  "days": 264,
+  "oldest": "20251103090000",
+  "newest": "20261130151300",
+  "adj_rows": 104954,
+  "pages": 117,
+  "bad_rows": 0,
+  "stop": "reached_until"
+ },
+ {
+  "code": "028050",
+  "scope_min": "1",
+  "rows": 112406,
+  "days": 264,
+  "oldest": "20251103090000",
+  "newest": "20261130151800",
+  "adj_rows": 112406,
+  "pages": 125,
+  "bad_rows": 0,
+  "stop": "reached_until"
+ },
+ {
+  "code": "475050",
+  "scope_min": "1",
+  "rows": 92367,
+  "days": 264,
+  "oldest": "20251103090000",
+  "newest": "20261130151900",
+  "adj_rows": 92367,
+  "pages": 103,
+  "bad_rows": 0,
+  "stop": "reached_until"
+ },
+ {
+  "code": "039030",
+  "scope_min": "1",
+  "rows": 106200,
+  "days": 264,
+  "oldest": "20251103093000",
+  "newest": "20261130151900",
+  "adj_rows": 106200,
+  "pages": 118,
+  "bad_rows": 0,
+  "stop": "reached_until"
+ },
+ {
+  "code": "010130",
+  "scope_min": "1",
+  "rows": 104400,
+  "days": 264,
+  "oldest": "20251103131800",
+  "newest": "20261130153000",
+  "adj_rows": 104400,
+  "pages": 116,
+  "bad_rows": 0,
+  "stop": "reached_until"
+ }
+]
