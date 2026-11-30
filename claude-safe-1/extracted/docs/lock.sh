@@ -1,0 +1,1 @@
+sha256sum docs/CRITERIA.md docs/basis/*.md config/475050.json config/423160.json src/v30.py src/v50.py src/intraday.py src/common.py src/convert.py src/safe.py src/test_safe.py src/run_safe.py src/verify_safe.py

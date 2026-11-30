@@ -1,0 +1,22 @@
+{
+ "code": "423160", "data_sha256": "76b9f1572638e3f89d7446c6ff34231d55f478e23ee1110a9ca8229c928f1094",
+ "dividends": {"20250730":226,"20250828":235,"20250929":235,"20251030":235,"20251127":242,"20251229":229,"20260129":252,"20260226":248,"20260330":221,"20260429":240,"20260528":237,"20260629":246,"20260730":242,"20260828":263,"20260929":266,"20261029":291},
+ "dividend_sources": {
+  "20250730":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=68693",
+  "20250828":"secondary https://bebeyam.com/ (paid 2025-09-02)",
+  "20250929":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=70173",
+  "20251030":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=70834",
+  "20251127":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=71493",
+  "20251229":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=72274",
+  "20260129":"https://kind.krx.co.kr/external/2026/01/28/000815/20260128002329/68659.htm",
+  "20260226":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=73615",
+  "20260330":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=74554",
+  "20260429":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=75493",
+  "20260528":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=76313",
+  "20260629":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=77253",
+  "20260730":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=78273",
+  "20260828":"secondary https://unjena.com/1738",
+  "20260929":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=79834",
+  "20261029":"https://www.samsungfund.com/etf/lounge/notice-view.do?no=80553"
+ }
+}

@@ -1,0 +1,15 @@
+PASS 475050 체결가가 체결 봉 저가~고가 안 (4890행)
+PASS 475050 체결가가 당일 저가~고가 안
+PASS 423160 체결가가 체결 봉 저가~고가 안 (108행)
+PASS 423160 체결가가 당일 저가~고가 안
+PASS 475050 체결 봉이 판정 봉 뒤
+PASS KOFR 자금 매도는 475050 매수 체결과 같은 분
+PASS KOFR 정수주 (frac 제외)
+PASS nozero: 거래량 0 봉 KOFR 체결 없음
+PASS 원장 독립 재계산: 현금 오차 1.63e-09
+PASS 원장 독립 재계산: 평가액 오차 1.86e-09
+PASS 일마감 코어·예비·안전현금 음수 없음 (최소 0.0000)
+PASS 음수 현금 계수 0
+PASS table2 MDD = equity.csv 재계산
+PASS table2 기말 = equity.csv 마지막 행
+FAIL 0

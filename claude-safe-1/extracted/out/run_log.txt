@@ -1,0 +1,5 @@
+PASS 기준선 회귀 open diff=8.33e-17 165 161
+PASS 기준선 회귀 reach diff=8.33e-17 165 161
+PASS 기준선 회귀 through diff=8.33e-17 165 161
+PASS flat_fee0 = 기준선 diff=0.00e+00
+done 15 regression_fail 0

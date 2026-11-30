@@ -1,0 +1,17 @@
+PASS 시작: 30만원 -> KOFR 2주 + 잔여 현금
+PASS 시작 매수 비용 140원만큼 평가액 감소 (첫 475050 매수 수수료 포함)
+PASS 코어·예비 부족 시에만 KOFR 매도
+PASS KOFR 매도 전에 예비현금 먼저 소진
+PASS 정수주 매도, 음수 현금 없음
+PASS 회귀: 가격 고정+비용 0 = 0% 현금 기준선
+PASS 졸업 발생, 안전 몫 = 정수주 + 잔여 현금 (1주 미만)
+PASS 졸업 때 총액 60/30/10 (안전 = 총액 30%)
+PASS 졸업 때 KOFR 차이 수량만 매매
+PASS grad_full: 전량 매도 후 재매수
+PASS 분배금 = 전일 보유 2주 x 200원
+PASS KOFR 종가로 매일 평가
+PASS 매수 당일 분배금 없음
+PASS nozero: 거래량 0 이면 매수 보류, 첫 거래 봉에 체결
+PASS tick 비용은 매도에만
+PASS tick: 매도 1주당 5원
+ALL PASS

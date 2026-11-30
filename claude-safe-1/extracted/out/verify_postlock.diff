@@ -1,0 +1,12 @@
+--- /tmp/verify_safe.locked.py	2026-12-01 05:43:43.495883553 +0800
++++ src/verify_safe.py	2026-12-01 05:43:43.509965828 +0800
+@@ -9,7 +9,8 @@
+ def ok(n, c):
+     global bad; bad += not c; print("PASS" if c else "FAIL", n)
+ e = 1e-6
+-for name, X in (("475050", F), ("423160", K)):
++real = K[~K.variant.isin(["flat", "flat_fee0"])]   # 고정가(가상 가격) 변형은 범위 검사 대상 아님 (잠금 뒤 수정)
++for name, X in (("475050", F), ("423160", real)):
+     ok(f"{name} 체결가가 체결 봉 저가~고가 안 ({len(X)}행)", bool(((X.price >= X.bar_low - e) & (X.price <= X.bar_high + e)).all()))
+     ok(f"{name} 체결가가 당일 저가~고가 안", bool(((X.price >= X.day_low - e) & (X.price <= X.day_high + e)).all()))
+ ok("475050 체결 봉이 판정 봉 뒤", bool((F.fill_hm > F.signal_hm).all()))

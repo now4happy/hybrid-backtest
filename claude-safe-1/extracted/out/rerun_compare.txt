@@ -1,0 +1,8 @@
+SAME cash_short.csv
+SAME div_423160.csv
+SAME equity.csv
+SAME fills_475050.csv
+SAME kofr_data.json
+SAME safe_daily.csv
+SAME table2.csv
+SAME trades_423160.csv

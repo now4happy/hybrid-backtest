@@ -1,0 +1,9 @@
+{
+ "code": "475050", "etf": true,
+ "start": "20240130", "end": "20261126",
+ "data_sha256": "53fcb1b95928c0681ff26e8b4b073edcb26203a1190218ca1e00d7185aae992f",
+ "late_days": ["20241114", "20251113", "20261119"],
+ "dividends": {"20260429": 60},
+ "dividends_sensitivity_extra": {"20250429": 5},
+ "design": {"k": 0.75, "core_pct": 25, "cap": 100, "source": "stock6_v1 out/design_params.csv"}
+}

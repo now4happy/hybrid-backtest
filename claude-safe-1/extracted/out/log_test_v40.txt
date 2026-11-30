@@ -1,0 +1,23 @@
+PASS BS-open 매수 경로 = B 단독 (저가 70250)
+PASS BS-open 매수 경로 = B 단독 (저가 70210)
+PASS BS-open 매수 경로 = B 단독 (저가 70200)
+PASS BS-open 매도 경로 = S 단독 (고가 10124)
+PASS BS-open 매도 경로 = S 단독 (고가 10125)
+PASS BS-open 매도 경로 = S 단독 (고가 10130)
+PASS BS-reach 매수 경로 = B 단독 (저가 70250)
+PASS BS-reach 매수 경로 = B 단독 (저가 70210)
+PASS BS-reach 매수 경로 = B 단독 (저가 70200)
+PASS BS-reach 매도 경로 = S 단독 (고가 10124)
+PASS BS-reach 매도 경로 = S 단독 (고가 10125)
+PASS BS-reach 매도 경로 = S 단독 (고가 10130)
+PASS BS-through 매수 경로 = B 단독 (저가 70250)
+PASS BS-through 매수 경로 = B 단독 (저가 70210)
+PASS BS-through 매수 경로 = B 단독 (저가 70200)
+PASS BS-through 매도 경로 = S 단독 (고가 10124)
+PASS BS-through 매도 경로 = S 단독 (고가 10125)
+PASS BS-through 매도 경로 = S 단독 (고가 10130)
+PASS BS 한 실행에서 매수·매도 미체결 각 1
+PASS 끔: 매수 뒤 매도
+PASS S 단독: 매수 뒤 매도 미체결
+PASS B·BS: 매수 미체결이면 매도 미체결도 안 생김 (합산 ≠ 동시)
+ALL PASS
