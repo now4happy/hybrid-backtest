@@ -1,0 +1,2 @@
+{'design': 72, 'table2': 108, 'tower': 54, 'tenf_F': 24, 'design.csv': 72, 'table2.csv': 108, 'design=grid': 72, 'buyhold': 4, 'posthoc_F_rules': 24}
+FAIL 0

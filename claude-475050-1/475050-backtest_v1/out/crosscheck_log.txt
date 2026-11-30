@@ -1,0 +1,6 @@
+label: kiwoom decision +0m : exact 33/117
+label: kiwoom decision +1m : exact 42/117
+label: kiwoom decision +2m : exact 113/117
+label: kiwoom decision +3m : exact 45/117
+daily close: compared 261, exact 261
+rerun settings 36 days 261

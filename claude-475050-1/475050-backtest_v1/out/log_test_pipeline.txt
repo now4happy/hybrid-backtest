@@ -1,0 +1,12 @@
+PASS 라벨 -1분, 동시호가 유지
+PASS label raw
+PASS 수능일: 15:30 은 연속매매(-1분), 16:30 유지
+PASS Q_fixed: 7층 모두 11주
+PASS 완성 후 364일까지 매도 없음, 365일째 매도
+PASS hold_forever 매도 없음
+PASS gate: -0.5% 는 대기, -1% 에 첫 매수
+PASS 가짜 종목 TEST01 validate.py
+PASS 가짜 종목 TEST01 run.py
+PASS 가짜 종목 TEST01 tenf_posthoc.py
+PASS 가짜 종목 TEST01 verify.py
+ALL PASS
