@@ -1,0 +1,7 @@
+SAME equity.csv
+SAME limit_events.csv
+SAME results.csv
+SAME sens_events.csv
+SAME sens_off.csv
+SAME trades.csv
+SAME off_equals_v2_log.txt

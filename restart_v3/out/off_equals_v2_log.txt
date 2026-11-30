@@ -1,0 +1,5 @@
+SAME baseline.csv rows=36 cols=45
+SAME baseline_trades.csv rows=5271 cols=11
+SAME baseline_equity.csv rows=9432 cols=8
+SAME sensitivity.csv rows=180 cols=46
+SAME sweep.csv rows=2592 cols=46

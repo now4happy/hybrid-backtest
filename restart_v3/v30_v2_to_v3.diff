@@ -1,0 +1,117 @@
+--- /home/claude/dl/repo/restart_v2/src/v30.py	2026-11-30 09:10:59.335940801 +0800
++++ src/v30.py	2026-11-30 09:23:05.086774843 +0800
+@@ -25,6 +25,9 @@
+     tax: bool = True
+     slip: int = 0                   # 호가 수
+     fee: float = 0.0007
++    buy_limit: str = ""             # restart_v3: "" = 끔(v2) | open | reach | through
++    sell_limit: str = ""
++    limit_tick: bool = True         # False = 사후 보조(지정가 호가 내림·올림 없음)
+ 
+ 
+ def tick(px, etf):
+@@ -41,6 +44,23 @@
+     return math.ceil(px / t - 1e-9) * t
+ 
+ 
++def floor_tick(px, etf):
++    t = tick(px, etf)
++    return math.floor(px / t + 1e-9) * t
++
++
++def limit_fill(side, rule, limit, o, h, l):
++    """-> 체결가 또는 None (LIMIT_SPEC K16)"""
++    s = 1 if side == "B" else -1
++    if s * (o - limit) <= 1e-6:
++        return o
++    ext = l if side == "B" else h
++    gap = s * (limit - ext)          # >0 관통, 0 동가, <0 미도달
++    if (rule == "reach" and gap >= -1e-6) or (rule == "through" and gap > 1e-6):
++        return limit
++    return None
++
++
+ class Day:
+     pass
+ 
+@@ -99,6 +119,8 @@
+         self.st = dict(buys=0, sells=0, init=0, dip=0, vac=0, merges=0, grads=0, dep_cash=0, dep_cap=0, dep_days=0,
+                        unaffordable=0, ha_expired=0, sell_cancel=0, buy_cancel=0, buy_over_limit=0, sell_under_limit=0, core_deficit=0, neg_cash=0, vac_core_short=0, sweep_sells=0, max_layers=0)
+         self.date = None
++        self.lim = dict(buy_unfilled=0, sell_unfilled=0, buy_at_limit=0, sell_at_limit=0, sell_nonprefix=0)
++        self.events = []                      # v2 지정가 밖 체결 + v3 미체결/지정가 체결
+         self.traded = self.bought = False
+         self.idle = 0
+ 
+@@ -205,6 +227,18 @@
+         if q < 1:
+             self.st["unaffordable"] += 1
+             return
++        if p.buy_limit:                           # K14~K17: 미체결이면 상태 불변
++            L = min(cur * 1.003, bs / q)
++            if p.limit_tick:
++                L = floor_tick(L, self.etf)
++            fp = limit_fill("B", p.buy_limit, L, d.o[j + 1], d.h[j + 1], d.l[j + 1])
++            if fp != d.o[j + 1]:
++                self.event("B", kind, d, j, L, fp, q)
++            if fp is None:
++                self.lim["buy_unfilled"] += 1
++                return
++            self.lim["buy_at_limit"] += int(fp != d.o[j + 1])
++            px = fp
+         if self.core < need:                       # 예비현금 -> SGOV(현금) 순서
+             gap = need - self.core
+             a = min(gap, self.res)
+@@ -214,6 +248,9 @@
+             self.core += a + b
+         if px > min(cur * 1.003, bs / q) + 1e-6:
+             self.st["buy_over_limit"] += 1    # 참고 계수 (X4)
++            if not p.buy_limit:
++                L = min(cur * 1.003, bs / q)
++                self.event("B", kind, d, j, floor_tick(L, self.etf) if p.limit_tick else L, px, q)
+         self.core -= q * px * (1 + p.fee)
+         if self.core < -1e-6:                 # 체결가 갭 초과분은 예비 -> SGOV(현금)
+             self.st["core_deficit"] += 1
+@@ -235,6 +272,11 @@
+         if self.log is not None:
+             self.log.append((self.date, kind, "B", q, px, pref, int(d.hm[j])))
+ 
++    def event(self, side, kind, d, j, L, fp, q):
++        k = j + 1
++        self.events.append(dict(side=side, kind=kind, date=self.date, hm=int(d.hm[k]), limit=L, conf_close=d.c[j],
++                                o=d.o[k], h=d.h[k], l=d.l[k], c=d.c[k], fill=fp, qty=q))
++
+     def sell_under_limit_inc(self):
+         self.st["sell_under_limit"] += 1
+ 
+@@ -265,8 +307,22 @@
+                         fp -= p.slip * tick(fp, self.etf)
+                     if idx:
+                         top = max(self.stack[k][0] for k in idx)
+-                        if fp < max(ceil_tick(top * 1.01, self.etf), c * 0.9975) - 1e-6:
++                        raw = max(ceil_tick(top * 1.01, self.etf), c * 0.9975)
++                        L = ceil_tick(raw, self.etf) if p.limit_tick else raw
++                        qs = sum(self.stack[k][1] for k in idx)
++                        if p.sell_limit:
++                            fp = limit_fill("S", p.sell_limit, L, d.o[j + 1], d.h[j + 1], d.l[j + 1])
++                            if fp != d.o[j + 1]:
++                                self.event("S", "t1h", d, j, L, fp, qs)
++                            if fp is None:
++                                self.lim["sell_unfilled"] += 1
++                                return None
++                            self.lim["sell_at_limit"] += int(fp != d.o[j + 1])
++                        elif fp < raw - 1e-6:
+                             self.sell_under_limit_inc()
++                            self.event("S", "t1h", d, j, L, fp, qs)
++                        if idx != list(range(len(idx))):
++                            self.lim["sell_nonprefix"] += 1   # 관찰용: 대상이 원장 앞쪽 연속이 아님
+                     self.sell(idx, fp, "t1h")
+                     return j + 1
+                 break
+@@ -383,5 +439,5 @@
+              trough_cash=best[2][0] if best[2] else None, trough_stock=best[2][1] if best[2] else None,
+              end_cash=s.cash, end_vault=s.vault, end_shares=s.shares, end_layers=len(s.stack),
+              end_stock=s.shares * last, unrealized=unreal, realized=final - p.seed - unreal,
+-             longest_no_trade=longest, **s.st)
++             longest_no_trade=longest, **s.st, **s.lim)
+     return m, curve, s

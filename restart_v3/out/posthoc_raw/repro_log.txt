@@ -1,0 +1,4 @@
+SAME results
+SAME trades
+SAME equity
+SAME limit_events
