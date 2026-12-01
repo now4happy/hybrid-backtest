@@ -267,6 +267,50 @@ class ClientCases(unittest.TestCase):
         self.reply = {"rsp_cd": "0000", "data": [row("090200"), row("090100"), row("090000"), row("153000")]}
         self.assertEqual([b[0] for b in self.client().minute_bars("475050", 902, 0)], [900, 901])
 
+    def routes(self, deposit):
+        """실제 MeritzClient 로 경로별 응답. estimate 는 실서버처럼 IGW50006"""
+        replies = {"/accounts/v1/me/deposit": deposit,
+                   "/market/v1/prices": {"rsp_cd": "0000", "data": {"stck_prpr": 58245}},
+                   "/trading/v1/orders/estimate": {"rsp_cd": "IGW50006"}}
+
+        def opener(req, timeout):
+            path = req.full_url.split(":9443")[1].split("?")[0]
+            self.reqs.append((req.get_method(), path, req.data))
+            if "oauth2" in path:
+                return Resp(b'{"access_token":"T","expires_in":43200}')
+            return Resp(json.dumps(replies.get(path, {"rsp_cd": "0000", "data": []})).encode())
+        return MeritzClient(self.kf, self.tc, True, opener, lambda s: None, lambda: self.t)
+
+    def test_12_cash_qty_from_deposit(self):
+        for cash, want in ((500000, 8), (116490, 2), ("116,489", 1), (0, 0), (-1, 0)):
+            c = self.routes({"rsp_cd": "5766", "data": {"oder_able_cash_amt": cash}})
+            self.assertEqual(c.orderable_cash_qty("357870"), want, cash)
+        self.assertEqual(self.n("/trading/v1/orders/estimate"), 0)
+
+    def test_12b_bad_deposit_raises_no_order(self):
+        for reply in ({"rsp_cd": "IGW50006"}, {"rsp_cd": "5766"}, {"rsp_cd": "5766", "data": {}},
+                      *({"rsp_cd": "5766", "data": {"oder_able_cash_amt": v}} for v in (None, "", "x", "nan", "inf"))):
+            self.reqs.clear()
+            clock = Clock()
+            b = M.Bot(self.routes(reply), tempfile.mkdtemp(), False, None, clock, clock.sleep)
+            with self.assertRaises(MeritzError, msg=reply): b.buy_safe()
+            self.assertEqual(self.n("/trading/v1/orders/buy"), 0, reply)
+            self.assertEqual((b.safe_attempted, b.pending), (False, None), reply)
+
+    def test_12c_live_safe_buy_checks_deposit_before_post(self):
+        for cash, posts in ((500000, 1), (100000, 0)):
+            self.reqs.clear()
+            clock = Clock()
+            c = self.routes({"rsp_cd": "5766", "data": {"oder_able_cash_amt": cash}})
+            b = M.Bot(c, tempfile.mkdtemp(), False, None, clock, clock.sleep)
+            sent = []                                   # 체결 확인은 대상이 아니라 주문 POST 직전까지만
+            c.market_order = lambda *a: sent.append(a) or 1
+            b.wait_fill = lambda no, code, qty: (qty, 58245)
+            b.buy_safe()
+            self.assertEqual(len(sent), posts, cash)
+            self.assertEqual(self.n("/accounts/v1/me/deposit"), 1)
+            self.assertEqual(self.n("/trading/v1/orders/estimate"), 0)
+
     def test_11_sgov_files_untouched(self):
         cfg = os.path.join(self.d, "dca_config.json"); os.mkdir(os.path.join(self.d, "bridge"))
         br = os.path.join(self.d, "bridge", "snapshot.json")

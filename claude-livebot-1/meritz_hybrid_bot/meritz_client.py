@@ -189,9 +189,14 @@ class MeritzClient:
         return total
 
     def orderable_cash_qty(self, code):
-        d = self._call("GET", "/trading/v1/orders/estimate",
-                       {"iscd": "A" + code, "oder_unpr": 0, "oder_cls_code": "05"}).get("data") or {}
-        return int(num(d.get("cash_oder_able_qty")))
+        """floor(예수금 oder_able_cash_amt / 현재가). 수수료·시장가 증거금은 반영 안 함.
+        estimate 는 이 계좌에서 IGW50006 이라 쓰지 않음. 조회 실패·필드 이상은 MeritzError (주문 안 나감)"""
+        d = self._call("GET", "/accounts/v1/me/deposit").get("data") or {}
+        try:
+            cash = float(str(d["oder_able_cash_amt"]).replace(",", ""))
+            return max(0, int(cash // self.price(code)["price"]))
+        except (TypeError, KeyError, ValueError, OverflowError):
+            raise MeritzError("예수금 oder_able_cash_amt 없음 또는 형식 오류")
 
     def orders(self, date8, code):
         out = []
