@@ -1,0 +1,13 @@
+# 템플릿 — 업데이터가 설치하지 않음. 상시 서비스 아님: enable 하지 말 것 (2026-12-02 수동 start)
+[Unit]
+Description=475050 one-day hybrid bot (MERITZ_HYBRID v1.0.0)
+After=network-online.target
+
+[Service]
+Type=simple
+# meritz_dca 서비스의 User 와 같아야 함: systemctl show -p User meritz_dca
+User=<meritz_dca 와 같은 사용자>
+WorkingDirectory=<4bot 경로>/meritz_hybrid_bot
+Environment=DRY_RUN=1
+ExecStart=/usr/bin/python3 <4bot 경로>/meritz_hybrid_bot/main.py
+Restart=no
